@@ -122,11 +122,17 @@ Keep the primary canvas clean and airy. If contextual help or secondary options 
 * Use expandable summary drawers (`<details>` / accordion) for multi-step or advanced settings.
 * Never dump secondary instruction manuals onto the primary screen canvas.
 
-### The 3-State Taxonomy Threshold Gate (Automated Legend Trigger)
-Whenever any screen, dashboard, or data table introduces **$\ge 3$ lifecycle states, pipeline stages, or operational acronyms** (e.g. `Active`, `Pending`, `Ready`, `Out for Delivery`, `Completed`, `Escrow`):
-* ❌ **Anti-Pattern 1 (Cognitive Guesswork)**: Exposing multiple distinct filter pills or status badges without defining what separates them (e.g. *What is the exact boundary between 'Active' vs 'Pending'?*).
-* ❌ **Anti-Pattern 2 (Static Canvas Bloat)**: Adding static explanation cards, text banners, or documentation blocks directly on the main operational view.
-* ✅ **The Mandatory Fix**: Automatically anchor an unobtrusive, light-transparent `(i)` circular icon button directly beside the primary section title or filter strip. Tapping it opens an on-demand, reversible Progressive Disclosure Modal/Sheet with a 1-sentence microcopy definition for every state.
+### Automated Contextual Info Gate (The Instagram Geometry Standard)
+Evaluate every new or modified screen/dashboard automatically against 3 triggers:
+- **Trigger A (Multi-State Lifecycle & Filters)**: $\ge 3$ lifecycle states, operational stages, or non-obvious filter buckets (e.g. `Active`, `Pending`, `Ready`, `Completed`, `Suspended`).
+- **Trigger B (Dense Aggregate KPI Dashboards)**: $\ge 4$ aggregate metric cards or domain-specific calculations.
+- **Trigger C (Multi-Constraint Configuration Panels)**: Multi-parameter settings (geofences, thresholds, delivery fees, splits).
+- **Cluster-Scoped Sweet Spot (Anti-Icon Acne Gate)**: Anchor strictly **ONE single subtle `(i)` button per semantic cluster or section header**—never attach individual `(i)` icons per card, chip, or field.
+- **Strict Pitfall Defenses**:
+  1. **Zero Essay Invariant**: Every explanation strictly 1 crisp sentence (8–15 words).
+  2. **Host Token Confinement**: Strictly inherit host project surface, border, radius, and text tokens (zero foreign dark themes).
+  3. **Adaptive Content Geometry**: High-contrast bold titles + 1-sentence muted descriptions for taxonomies; compact single-line bullets for rules/steps; quiet bottom footnote for sync/source caveats.
+- **Mobile-First Tactile Geometry**: Mobile (`< sm`) opens a tactile bottom sheet with grabber handle; desktop (`sm:`) opens a centered card or anchored popover. Instant dismissal via backdrop tap, drag, or `ESC`.
 
 ---
 

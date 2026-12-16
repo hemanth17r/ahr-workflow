@@ -1,6 +1,6 @@
 {
   "name": "ahr-workflow",
-  "description": "The AHR Autonomous Engineering Workflow: 34 production skills, progressive disclosure, and global rules for Google Antigravity.",
-  "version": "1.1.0",
-  "author": "Akkala Hemanth Reddy (ahr) <hemanth17r@gmail.com>"
+  "description": "AHR V2: 45 modular skills, progressive disclosure, and global rules for AI coding agents.",
+  "version": "2.0.0",
+  "homepage": "https://ahr21.pages.dev/skills/"
 }

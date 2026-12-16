@@ -19,7 +19,7 @@ The agent must never dump raw chat logs or superficial summaries. It must act as
 
 The permanent repository root is located at:
 ```
-G:\My Drive\Software Findings\
+<findings_root>/
 ```
 
 ### The 5 Standard Categories:
@@ -27,7 +27,7 @@ G:\My Drive\Software Findings\
 2. **`2_product_and_ux/`**: Cognitive psychology, interface ergonomics, visual anchoring, copywriting taxonomies, design systems, and visual inspiration references (`DES-01`, `UX-01`).
 3. **`3_business_physics/`**: Startup viability models, market teardowns, unit economics, founder outreach protocols, game theory, and overarching thesis papers.
 4. **`4_reusable_modules/`**: Portable, copy-pasteable production code primitives extracted from client work (e.g., payment handlers, specialized hooks, headless engines).
-5. **`5_project_blueprints/`**: Executive tech stack specifications, MVP feature definitions, and system architecture blueprints organized into project subfolders (e.g., `helphive/`, `civiclens/`, `spurkle/`, `mlue/`, `svara/`).
+5. **`5_project_blueprints/`**: Executive tech stack specifications, MVP feature definitions, and system architecture blueprints organized into project subfolders (e.g., `<project_a>/`, `<project_b>/`).
 
 ### Dynamic Category Rule:
 If the finding represents a completely distinct, orthogonal domain that does not naturally belong to the 5 standard categories (e.g., `hardware_and_edge_nodes`, `ai_agent_evals`, or `regulatory_compliance`), **create a clean new numbered category** (`6_<category_slug>/`) or an appropriate subfolder rather than forcing it into an unnatural category.
@@ -105,7 +105,7 @@ When triggered, execute these steps sequentially without pausing for unnecessary
    * Strip away all conversational scaffolding, trivial debugging errors, and temporary instructions.
 
 2. **Inspect Existing Repository State:**
-   * Scan `G:\My Drive\Software Findings\` to check existing files, subdirectories, and highest prefix numbers (e.g., if `LOC-01` exists, assign `LOC-02`).
+   * Scan `<findings_root>/` to check existing files, subdirectories, and highest prefix numbers (e.g., if `LOC-01` exists, assign `LOC-02`).
 
 3. **Synthesize the Document:**
    * Apply the appropriate Archetype Schema (A, B, C, or D).
@@ -113,11 +113,11 @@ When triggered, execute these steps sequentially without pausing for unnecessary
    * Formulate KaTeX math equations, Mermaid diagrams, and code snippets where appropriate.
 
 4. **Write to Destination:**
-   * Write the file cleanly to its designated category in `G:\My Drive\Software Findings/`.
+   * Write the file cleanly to its designated category in `<findings_root>/`.
    * If a project folder or specialized category does not exist, create it automatically.
 
 5. **Deliver Dense Verification Report:**
    Output strictly a 3-field report with zero conversational filler:
    * **Item:** Artifact ID and Title.
-   * **Location:** Clickable Markdown link (`[filename.md](file:///G:/My%20Drive/Software%20Findings/...)`).
+   * **Location:** Clickable Markdown link (`<findings_root>/<category>/<filename>.md`).
    * **Core Insight Codified:** 1–2 dense sentences summarizing the permanent knowledge preserved.

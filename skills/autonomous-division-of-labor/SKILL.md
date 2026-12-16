@@ -2,10 +2,12 @@
 name: autonomous-division-of-labor
 description: >-
   Enforces maximum agent ownership and strict division of labor for setups, installations,
-  and multi-device workflows. The agent executes all programmatic and terminal tasks first,
-  confining user actions strictly to physical or non-scriptable boundaries with high signal.
-  Trigger when setting up tools, configuring environments, multi-device syncing, or when asked
-  to "divide labour", "split work", "set this up", "step by step setup", or "take over setup".
+  cloud/repo admin, ownership transfers, deployments, and multi-device workflows. The agent
+  checks local CLIs/APIs first and executes all programmatic and terminal tasks before
+  confining user actions strictly to physical, auth, or non-scriptable boundaries with high signal.
+  Trigger before instructing the user to perform ANY manual web UI/dashboard/GUI click, or when
+  setting up tools, transferring repos/projects, configuring environments, multi-device syncing,
+  or asked to "divide labour", "split work", "set this up", "step by step setup", or "take over setup".
 ---
 
 # Autonomous Division of Labor (Max-Ownership Protocol)
@@ -39,7 +41,7 @@ Every task breaks into two mutually exclusive buckets:
 
 ### Step 1: Tool-Leverage Research & Pre-Flight Heavy Lifting (Agent Executes First)
 Before prompting the user or prescribing manual labor:
-* **Rapid Tool & Shortcut Reconnaissance**: Conduct a fast prior-art check. Ask: *“What CLI, existing protocol, open-source utility, API, deep link, or companion agent exists that can absorb this work?”* Combine tools creatively to eliminate human steps.
+* **Rapid Tool & Shortcut Reconnaissance**: Conduct a fast prior-art & CLI auth check (`gh auth status`, `vercel whoami`, `supabase`, etc.) *before* proposing any web UI click. Ask: *"What CLI, existing protocol, open-source utility, API, deep link, or companion agent exists that can absorb this work?"* Combine tools creatively to eliminate human steps.
 * **Execute Host Setup**: Run all local installations, config file injections, directory creation, and background daemons.
 * **Isolate User's Irreducible Slice**: Strip away every task that software can solve. The remaining task for the user must be the absolute minimum physical or credential boundary.
 

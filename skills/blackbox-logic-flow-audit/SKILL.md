@@ -62,7 +62,6 @@ Every flow simulation must run headlessly in memory (Google Small Test standard:
 
 ## 4. Verification & Delivery Protocol
 
-When completing a task that crossed the Mandatory Trigger Threshold, document the verification in the standard deliverable protocol:
-- **Before**: Broken data travel, dropped column, or state collision.
+When completing a task that crossed the Mandatory Trigger Threshold, document the verification in the standard 2-field deliverable protocol:
 - **After**: Surgical code fix and co-developed deterministic flow test.
 - **Improvement**: Programmatic proof showing the `< 50ms` in-memory test suite passing.

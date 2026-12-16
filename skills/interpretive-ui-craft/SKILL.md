@@ -80,6 +80,16 @@ Whenever auditing or refactoring any interface, search for and eliminate these 5
   - *"Here is what you need to know about safety:"*
 * ✅ **The Fix**: **Delete the preamble entirely.** The heading and the structured cards provide 100% of the cognitive coordinates. Let the user scan the items directly without reading meta-instructions.
 
+### Trap 8: The "Helpful Empty State" & Action Cue Trap (Zero Tutorial Invariant)
+* ❌ **The Anti-Pattern**: Filling empty states or action buttons with tutorial hand-holding copy:
+  - *"Tap Friday or speak to map notes, people, and intents."*
+  - *"Click here to create your first project."*
+  - *"F.R.I.D.A.Y. ONLINE // TAP TO ENGAGE"*
+* ✅ **The Fix**: **Enforce Pure Abstraction.** High-conviction software assumes the user arrives through an external distribution funnel (demos, video walkthroughs, documentation). The physical screen is an uncompromised instrument:
+  - Strip all tutorial verbs (*"Tap to..."*, *"Click to..."*, *"Speak to..."*).
+  - Empty states render solely the pristine spatial reticle, grid, or quiet coordinates.
+  - Explanations belong strictly inside subtle, cluster-scoped `(i)` sheets or detail modals—never printed on the primary workspace canvas.
+
 ---
 
 ## 4. The 3-Coordinate Identity Architecture

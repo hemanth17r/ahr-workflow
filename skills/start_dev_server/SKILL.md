@@ -7,7 +7,7 @@ description: >-
 # Start Dev Server
 
 ## Overview
-This skill starts the local development server using `npm run dev`. It first clears out any stale processes occupying the dev port (default 5173) to ensure a clean startup.
+This skill starts the local development server using `npm run dev`, cleans up any stale processes occupying port `5173`, and immediately opens `http://localhost:5173/` in the built-in in-app browser by default.
 
 ## Workflow
 
@@ -21,15 +21,18 @@ if ($tcp) { Stop-Process -Id $tcp.OwningProcess -Force -ErrorAction SilentlyCont
 ```
 
 ### 2. Start the Server
-Run the local development server command as a background task.
+Run the local development server command as a background daemon (`IsDaemon: true`, `WaitMsBeforeAsync: 3000`).
 ```powershell
 npm run dev
 ```
-*(Wait a couple of seconds for the background task to start, check the logs to ensure the server is running without errors).*
 
-### 3. Handle Missing Dependencies (Optional)
+### 3. Open in In-App Browser (Default)
+Unless the user explicitly says not to open a browser (e.g., "server only" or "headless"), immediately delegate to the `browser` subagent (`TypeName: "browser"`, `Model: "flash"`) to open `http://localhost:5173/` in the built-in browser pane and confirm it rendered cleanly.
+
+### 4. Handle Missing Dependencies (Optional)
 If the server fails to start with errors indicating missing modules, run `npm install` and then repeat step 2.
 
 ## Common Mistakes
-- **Polling for status:** Do not wait for `npm run dev` to finish. It is a long-running process and should be sent to the background using your command execution tool.
+- **Polling for status:** Do not wait for `npm run dev` to finish. It is a long-running daemon process and should be sent to the background (`IsDaemon: true`).
 - **Not cleaning up the port:** Always run the cleanup PowerShell script first, otherwise the new server instance will crash if port 5173 is occupied.
+- **Forgetting the in-app browser:** Always open `http://localhost:5173/` via the `browser` subagent right after the dev server is ready.

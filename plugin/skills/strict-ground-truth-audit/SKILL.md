@@ -59,9 +59,9 @@ Audits must evaluate all 6 layers regardless of language, framework, or architec
 
 When reporting results, categorize findings into three standard sections:
 
-1. **Empirically Verified (Pass)**: Features, data flows, and logic confirmed line-by-line in code with specific file/line references.
-2. **Defects Discovered & Resolved (Fixed)**: Genuine core-loop blockers or security flaws identified and corrected during the audit.
-3. **Unverified Areas (Warnings)**: System components, third-party integrations, or production environments that require staging runtime verification.
+1. **✅ Empirically Verified (Pass)**: Features, data flows, and logic confirmed line-by-line in code with specific file/line references.
+2. **🔧 Defects Discovered & Resolved (Fixed)**: Genuine core-loop blockers or security flaws identified and corrected during the audit.
+3. **⚠️ Unverified Areas (Warnings)**: System components, third-party integrations, or production environments that require staging runtime verification.
 
 ---
 

@@ -67,8 +67,7 @@ $$\text{Score} = 10 \times \left(1 - \frac{\text{Noise Elements Found}}{\text{To
 * **8.0–9.9**: Minor copy wordiness or slightly repetitive microcopy.
 * **< 8.0**: Severe duplication, tutorial paragraphs, or redundant state counters.
 
-### Step 4: Deliver via Strict 3-Field Protocol
-Report findings strictly using the 3-field dense format:
-- **Before**: Exact broken or noisy state (with line numbers/source references).
+### Step 4: Deliver via Strict 2-Field Protocol
+Report findings strictly using the 2-field dense format:
 - **After**: Surgical replacement code, schema patch, or microcopy diff.
 - **Improvement**: Metric, character reduction, query efficiency, or cognitive load impact.

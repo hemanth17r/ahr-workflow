@@ -76,6 +76,9 @@ Decompose any system into this strict sequence:
   * [ ] No tight coupling between presentation and engine layers.
   * [ ] Zero external dependencies where standard libraries suffice.
   * [ ] Cross-platform resilience (Linux, macOS, Windows).
+* **Headless Sovereign & Detachable Lego Invariant (Gall's Law)**:
+  * Never build all-or-nothing monoliths untestable until the UI exists. Lower layers (storage, networking, compute, DSP, ingestion) MUST execute at 100% via pure code/CLI/API with zero GUI dependencies.
+  * Decompose fractally (Project → Phases → Sub-phases → Modules → Pure Functions; Client: App → Flows → Screens → Atomic Components) and verify every unit in isolation (`<100ms` unit tests) in the same changeset before integration.
 
 ---
 
@@ -127,8 +130,15 @@ At the end of **every single phase**, pause and output a 5-point report:
 
 ---
 
-## 6. Sub-Phase Splitting Heuristic
+## 6. Sub-Phase Splitting & Consolidation Heuristic
 Split a phase into sub-phases (`Phase 1.1`, `Phase 1.2`) ONLY if:
 1. **Multiple State Transitions:** A component manages more than one distinct lifecycle (e.g., parsing time vs. managing background worker threads).
 2. **High Uncertainty:** A library or API integration has unknown runtime behavior.
 3. **Verification Gap:** You cannot write a single fast test that verifies the whole phase at once.
+
+### Anti-Padding & Downstream Rewrite Prohibition
+Strictly forbid splitting a phase into sub-phases if:
+1. **Inline Guardrail / Quota Check:** The sub-phase is an ingress check, quota validator, or gatekeeper $< 20$ lines of code (e.g., `shutil.disk_usage`). These MUST be inlined into the primary module on Day 1. Elevating them into a separate sub-phase forces a rewrite of the earlier file.
+2. **Channel Multiplexing on Same Daemon:** A secondary channel (e.g., clipboard diffs) can share the same unified port and listener as primary streaming. Never create a separate sub-phase for a second port when one unified listener suffices.
+3. **The Downstream Rewrite Litmus Test:** If completing sub-phase N requires modifying or refactoring code from sub-phase < N solely for ingress checks or port listeners, you MUST merge them into a single atomic slice.
+

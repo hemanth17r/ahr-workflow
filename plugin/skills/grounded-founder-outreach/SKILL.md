@@ -23,8 +23,8 @@ A platform-agnostic, evidence-based founder outreach skill designed to maximize 
    - Hard budget: **Under 55 words total** (fits on a mobile phone screen without scrolling).
    - **Zero Shopping Lists**: Never pad with lists of synonyms (*"API integration, dashboard ticket, or data pipeline"*). Pick ONE concrete problem.
 5. **Location & Contractor Reality**:
-   - Primary Location: **India** (billing as an independent contractor under W-8BEN via Deel/Wise).
-   - "US Remote Only" listings on seed startups frequently accept overseas contractors when proven builders reach out directly.
+   - Clarify remote/contractor eligibility early (e.g. W-8BEN or local invoicing) when applying across regions.
+   - "US Remote Only" listings on seed startups frequently accept international contractors when proven builders reach out directly.
 
 ---
 
@@ -34,10 +34,10 @@ Match the company's domain to **ONE** specific project proof link. Never mix pro
 
 | Role / Domain Type | Primary Proof URL | Grounded Anchor Narrative |
 | :--- | :--- | :--- |
-| **Full Stack / Web App / 0-to-1** | `app.spurkle.in` | *"worked directly with the Spurkle founder taking their platform from 0 to 1 into production"* |
-| **Forward Deployed / User Discovery** | `helphive.me` | *"took Helphive from idea to production talking directly with users and mapping workflows"* |
-| **AI Agents / MCP / Dev Tools / Systems** | `mlue-ai.vercel.app` | *"architected MLUE, an AI-native execution substrate with a native 12-tool MCP server"* |
-| **Civic Tech / Data Systems** | `civiclens.tech` | *"built and deployed civiclens.tech end to end from idea to production"* |
+| **Full Stack / Web App / 0-to-1** | `<your-app.com>` | *"worked directly with the founder taking their platform from 0 to 1 into production"* |
+| **Forward Deployed / User Discovery** | `<your-product.com>` | *"took `<Product>` from idea to production talking directly with users and mapping workflows"* |
+| **AI Agents / MCP / Dev Tools / Systems** | `<your-agent-tool.com>` | *"architected `<AgentSystem>`, an AI-native execution substrate with a native MCP server"* |
+| **Civic Tech / Data Systems** | `<your-data-app.com>` | *"built and deployed `<DataApp>` end to end from idea to production"* |
 
 ---
 
@@ -63,8 +63,8 @@ hi [Founder Name],
 
 your thesis on [exact technical problem, e.g. persistent computers for agents] hits home. obsessed over this from first principles—experimenting to see if i could build an AI-native substrate without legacy crutches.
 
-architected MLUE with a native 12-tool MCP server and telemetry suite:
-mlue-ai.vercel.app
+architected <AgentSystem> with a native MCP server and telemetry suite:
+<your-agent-tool.com>
 
 i love tinkering at the systems level with high ownership. open to a quick chat?
 ```
@@ -79,8 +79,8 @@ hi [Founder Name],
 
 having shipped 3 products from 0 to 1 talking directly to users and founders, i know firsthand that building software is the easy part—distribution and clean execution is where products live or die.
 
-took Spurkle from 0 to 1 directly with the founder with high ownership:
-app.spurkle.in
+took <Product> from 0 to 1 directly with the founder with high ownership:
+<your-app.com>
 
 throw me a pending feature from your backlog and i'll build and ship it.
 ```
@@ -95,8 +95,8 @@ hi [Founder Name],
 
 saw you need someone to bridge customer discovery and shipping enterprise agent integrations.
 
-i operate right at that boundary—talking to users, mapping messy workflows, and writing production integrations with high ownership. took Helphive from idea to production doing this directly:
-helphive.me
+i operate right at that boundary—talking to users, mapping messy workflows, and writing production integrations with high ownership. took <Product> from idea to production doing this directly:
+<your-product.com>
 
 throw me a customer integration from your backlog and i'll build and ship it.
 ```
@@ -121,6 +121,6 @@ Before finalizing any message, verify all 6 rules:
 - [ ] **Greeting**: Starts with `hi [Name],` (lowercase `hi`, addresses recipient directly).
 - [ ] **No Landing Page Summary**: Does NOT tell the founder what their company does.
 - [ ] **Word Count**: Strictly **under 55 words**.
-- [ ] **Single Proof Link**: Exactly 1 raw clickable URL on its own line (`app.spurkle.in` or `mlue-ai.vercel.app`).
-- [ ] **No Attached Parentheses**: Never write `production(app.spurkle.in)`. Keep the URL clean.
+- [ ] **Single Proof Link**: Exactly 1 raw clickable URL on its own line (`<your-app.com>` or `<your-agent-tool.com>`).
+- [ ] **No Attached Parentheses**: Never write `production(<your-app.com>)`. Keep the URL clean.
 - [ ] **No Shopping Lists**: Replaced generic lists with one concrete engineering noun.

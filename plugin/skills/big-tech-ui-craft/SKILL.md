@@ -72,7 +72,7 @@ Big-tech interfaces (Apple iOS/macOS, Google Material 3, Linear, Stripe, Airbnb)
 * **The Psychology**: An interface loses authority when it presents ambiguous or cryptic database slugs. Users must never have to ask "X of what?".
 * **The Universal Rule**: Sub-units (hostels, gates, blocks, towers) MUST be scoped to their parent domain in every display coordinate:
   - ❌ `gh-2`, `bh-5`, `gate-1`
-  - ✅ `gh2-lpu`, `bh5-lpu`, `bh3-bec`, `gate1-klu`
+  - ✅ `bldg2-north`, `bldg5-north`, `bldg3-west`, `gate1-campus`
 
 ---
 
@@ -95,8 +95,9 @@ When asked to touch **any** UI element (layout, spacing, color, sizing, typograp
 4. **Pre-Flight Visual Self-Critique**: Always render and inspect the visual layout (DevTools / screenshot) before returning. Spot alignment issues, jagged spacing, or ambiguous names and fix them immediately before presenting to the user.
 5. **The Automated Pre-Completion Design Gate (The Build-Test Equivalent for UI)**:
    Before declaring completion on ANY UI task across ANY project, run this non-negotiable 4-phase audit:
-   - **Subtractive Minimalist Audit**: Delete all decorative wrappers, unnecessary background container pills, and meta-headers (e.g. "Also from..."). If an icon + 1–2 words conveys the intent, all extra boxes, highlights, and explanatory prose are visual bugs.
+   - **Subtractive Minimalist Audit & Contribution Filter**: Delete all decorative wrappers, unnecessary background container pills, meta-headers (e.g. "Also from..."), and non-contributing inner ornaments (center origin dots inside shapes, ornamental pips, static flourishes). Every rendered stroke or glyph must either communicate live telemetry, disambiguate identity, or afford an interactive action—if it contributes none of those, delete it on Pass #1. If an icon + 1–2 words conveys the intent, all extra boxes, highlights, center dots, and explanatory prose are visual bugs.
    - **Host Token Confinement**: When using external screenshots or reference apps (Meta, Apple, Stripe), extract interaction structure ONLY. Strictly forbid importing foreign colors, dark themes, or corporate copy. Every surface, border, and typography class must strictly derive from the host project's established design tokens.
    - **Single-Axis & Compound Alignment**: Every primary icon and its label must share the exact same central guide-axis. Auxiliary triggers (carets, counters, badges) must be positioned as non-displacing accessories, never in ad-hoc flex layouts that knock primary icons off-center.
    - **Interactive Overlay Reversibility**: Verify all popovers, dropdowns, and drawers toggle cleanly (open -> close -> open via trigger) and protect trigger buttons from `mousedown` outside-click interference before declaring completion.
    - **Trigger-to-Overlay Cohesion (Bounded Surface Traceability)**: When creating or modifying any trigger, button, or link whose intent is to reveal an overlay (modal, drawer, sheet, popover), the audit boundary does NOT stop at the trigger. You MUST inspect and align the immediate revealed overlay surface against subtractive minimalism and host token confinement. To prevent regression blast radius, this audit is strictly bounded to the immediate revealed overlay—never sprawling into unrequested full-page or background route refactors.
+   - **Headless UI Invariant & Cross-Surface Consistency**: Enforce brand-icon SSOT (zero redundant brand text beside globally recognized brand icons on compact cards), stale-copy bans, and content-hugging containers (never let `grid-cols-1` stretch a single remaining chip/button across empty horizontal width when flags hide siblings) via deterministic `<100ms` static/DOM checks, and run a cross-surface sibling grep whenever any brand icon, channel, button label, or flag-gated toggle group changes.
