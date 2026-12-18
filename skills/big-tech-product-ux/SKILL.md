@@ -127,11 +127,11 @@ Evaluate every new or modified screen/dashboard automatically against 3 triggers
 - **Trigger A (Multi-State Lifecycle & Filters)**: $\ge 3$ lifecycle states, operational stages, or non-obvious filter buckets (e.g. `Active`, `Pending`, `Ready`, `Completed`, `Suspended`).
 - **Trigger B (Dense Aggregate KPI Dashboards)**: $\ge 4$ aggregate metric cards or domain-specific calculations.
 - **Trigger C (Multi-Constraint Configuration Panels)**: Multi-parameter settings (geofences, thresholds, delivery fees, splits).
-- **Cluster-Scoped Sweet Spot (Anti-Icon Acne Gate)**: Anchor strictly **ONE single subtle `(i)` button per semantic cluster or section header**—never attach individual `(i)` icons per card, chip, or field.
+- **Cluster-Scoped Sweet Spot (Anti-Icon Acne Gate)**: Keep horizontal filter pills and form inputs clean—anchor **ONE subtle `(i)` button per semantic cluster or section header**. For **vertical skill/option rows or cards** where each item has distinct real-world use cases, a small, transparent `(i)` button on the row is allowed.
 - **Strict Pitfall Defenses**:
-  1. **Zero Essay Invariant**: Every explanation strictly 1 crisp sentence (8–15 words).
+  1. **Zero Essay & `1, 2, 3` Default**: For skill/feature use-case `(i)` overlays, list strictly **numbered `1, 2, 3` bullet points** (1 crisp line each, positive/useful cases only, zero paragraphs or fluff). For state/rule taxonomies, keep each item to 1 crisp sentence (8–15 words).
   2. **Host Token Confinement**: Strictly inherit host project surface, border, radius, and text tokens (zero foreign dark themes).
-  3. **Adaptive Content Geometry**: High-contrast bold titles + 1-sentence muted descriptions for taxonomies; compact single-line bullets for rules/steps; quiet bottom footnote for sync/source caveats.
+  3. **Adaptive Content Geometry**: High-contrast bold titles + 1-sentence muted descriptions for taxonomies; numbered `1, 2, 3` lines for use cases; quiet bottom footnote only when a sync/source caveat is essential.
 - **Mobile-First Tactile Geometry**: Mobile (`< sm`) opens a tactile bottom sheet with grabber handle; desktop (`sm:`) opens a centered card or anchored popover. Instant dismissal via backdrop tap, drag, or `ESC`.
 
 ---

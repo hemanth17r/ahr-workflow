@@ -11,6 +11,10 @@ description: >-
 
 Every release must have a mathematically consistent Semantic Version (`vMAJOR.MINOR.PATCH`), a verified Single Source of Truth (SSOT) register in the codebase, an annotated Git tag, and a synchronized changelog entry.
 
+- **Universal 3-Number SemVer (`vMAJOR.MINOR.PATCH`)**: Use exact 3-number Semantic Versioning (`2.0.0`, `3.0.0`) everywhere—Git tags, UI version badges, release history, and `llms.txt`—for deterministic change tracking and rollbacks; ban decorative tier words (`Pro`, `Ultra`, `Max`, `Core`, `Turbo`).
+- **Hub-and-Spoke Agent-Discovery Mandate**: Replicate human UI navigation 1:1 for AI agents. Root `/llms.txt` (+ JSON-LD) acts as a slim metadata router pointing to each product's deep `/<product>/llms.txt` (with `<link rel="alternate" type="text/plain" title="LLM Context">` on every route). Whenever ANY human-visible product, route, feature, or offering changes, automatically update the product's deep `llms.txt`, root router `llms.txt`, JSON-LD/meta tags, and bumped `MAJOR.MINOR.PATCH` stamp in the exact same changeset before shipping.
+- **Safety Gate Handoff**: Before any release tag, push, or live deploy (including Tier A auto-deploys), pass the Zero-Leak Public-Exposure Scan and Tier A/B Blast-Radius Gate in `apply-migrations-and-push` and `GEMINI.md`.
+
 ---
 
 ## 1. The 3-Tier SemVer Decision Matrix

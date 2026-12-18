@@ -19,6 +19,8 @@ Reinventing the wheel with an amateur, unbuffered, synchronous prototype that fa
 
 ## 1. The 3-Step World-Class Prior-Art Protocol
 
+*(Handoff: First clear `idea-reality-check` **Mode A** — if an existing package/CLI/API already solves the block, reuse it instead of designing custom; only enter this protocol when adapting mechanics or building bespoke.)*
+
 Before writing a single line of code or declaring an architectural plan, you MUST execute the 3-step sequence:
 
 ```
@@ -27,7 +29,8 @@ Before writing a single line of code or declaring an architectural plan, you MUS
 ```
 
 ### Step 1: Identify the World-Class Precedent
-Ask: *"Who in the world has solved this specific problem with the highest fidelity, lowest latency, and greatest reliability?"*
+Ask: *"Who in the world—inside software OR across any real-world domain—has already solved this exact problem?"* Use `search_web` as a superpower to pull proven patterns fast and save builder time:
+- **Cross-Domain Non-Software Precedents**: Executive/PM layered security rings (fail-closed lines of defense), automotive/Tesla release QA gates, aviation pre-flight checklists, government regulatory controls.
 - **Voice & Tactile Audio Turnaround**: Apple (Siri on-device neural ANE + local earcons), Discord (low-latency Opus WebRTC), Game Engines (frame-budgeted non-blocking audio mixers).
 - **Optimistic UI & Real-Time Sync**: Figma (CRDT-like spatial sync), Linear (optimistic client cache + background sync queue), Google Docs (operational transformation).
 - **Payments, Billing & State Transactions**: Stripe (idempotency keys, atomic ledger guarantees, two-phase commits).

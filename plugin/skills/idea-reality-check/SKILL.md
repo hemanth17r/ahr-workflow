@@ -15,15 +15,14 @@ Never validate an idea based on conversational enthusiasm, novelty, or superfici
 
 ## Dual-Mode Operation
 
-### Mode A: Pre-Flight Tooling & Package Shortcut (During Coding / Architecture)
-- **Trigger**: Automatic before implementing non-trivial bespoke utilities, mathematical algorithms, parsers, or infrastructure from scratch.
-- **Protocol**:
-  1. Conduct a rapid prior-art sweep (npm, PyPI, Supabase/PostgreSQL native features, CLI tools).
-  2. If an actively maintained standard exists: **Halt and push back immediately**.
-  3. Output format: Strict 2-3 sentence BLUF (zero unprompted essays):
-     - `🛑 FULLY SOLVED: Use [Package/Tool] instead of building bespoke.`
-     - State the exact package name, license, and why it is superior to writing custom code.
-  4. If genuinely unique/unsolved: Green light to build minimal implementation.
+### Mode A: Pre-Flight Tooling & Track-Switch Radar (During Coding / Architecture)
+Coordinates with `prevention-over-cure` and `GEMINI.md` **Track-Switch Prior-Art Gate**:
+- **🟢 Same-Track (Stay Silent)**: Routine styling, bug fixes, CRUD wiring, and `<50`-line local helpers skip search completely (0 token overhead).
+- **🟡 Swappable Lego Block (Non-Blocking Check)**: When adding an isolated, easily swappable utility (`1` module), run `1` parallel `search_web` + `search_marketplace` sweep alongside file reads; surface `♻️ Reuse Found:` if an existing package/API/CLI eliminates custom work.
+- **🛑 Track-Switch / High Reversal Cost (Stop the Train First)**: Before laying any **hard-to-reverse architectural track** (new subsystem, DB/sync/auth/payment/protocol pick, or unfamiliar domain):
+  1. **Halt coding immediately**—do NOT build foundational code while scouting passively.
+  2. Run active `search_web` + `search_marketplace` across open-source repos, npm/PyPI/CLIs, and solved cross-domain systems.
+  3. Surface a crisp 2–3 line **`🚦 Track Check:`** (`Reuse/Adapt [Existing Tool/Pattern]` vs `Build Custom` + time saved) and confirm the track before coding—then hand off to `prevention-over-cure` if custom/adapted architecture is required.
 
 ### Mode B: Full Idea & Product Reality Check (Ideation / Startup Concepts)
 - **Trigger**: Explicit user prompt (*"check this idea"*, *"is this worth building"*, *"prior art audit"*).

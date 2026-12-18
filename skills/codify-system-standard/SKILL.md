@@ -27,8 +27,8 @@ Classify the invariant into one of three tiers:
 | Tier | Target Location | When to Use |
 | :--- | :--- | :--- |
 | **Tier 1: Global Master Rule** | `~/.gemini/GEMINI.md` | Mandatory pre-completion gates, communication standards, or universal execution laws that must apply to **EVERY** turn across **ALL** projects (e.g., build verification, subtractive minimalism, atomic wiring). |
-| **Tier 2: Domain Skill Enrichment** | `~/.gemini/config/skills/<domain>/SKILL.md` | Invariants that deepen a specific engineering discipline (`big-tech-ui-craft`, `shift-left-verification`, `big-tech-db-craft`, `fluid-tactile-motion`). |
-| **Tier 3: New Dedicated Skill** | `~/.gemini/config/skills/<new-skill>/SKILL.md` | When the invariant represents an entirely new standalone engineering workflow or specialized tooling protocol not covered by existing skills. |
+| **Tier 2: Domain Skill Enrichment** | `~/.gemini/config/skills/<domain>\SKILL.md` | Invariants that deepen a specific engineering discipline (`big-tech-ui-craft`, `shift-left-verification`, `big-tech-db-craft`, `fluid-tactile-motion`). |
+| **Tier 3: New Dedicated Skill** | `~/.gemini/config/skills/<new-skill>\SKILL.md` | When the invariant represents an entirely new standalone engineering workflow or specialized tooling protocol not covered by existing skills. |
 
 ### Step 3: Surgical Injection & Verification
 1. Inspect the target file using `view_file`.

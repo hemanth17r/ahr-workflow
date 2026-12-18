@@ -1,7 +1,7 @@
 ---
 name: curate-software-findings
 description: >-
-  Universal knowledge distillation and intellectual property curator. Automatically extracts, synthesizes, and files high-value insights, technical solutions, startup ideas, product UX models, or architectural breakthroughs from the current conversation directly into the user's permanent Software Findings repository. Trigger on any save/curate intent: "save this", "curate findings", "save to software findings", "distill this", "save findings", "curate this", "extract findings", "capture finding", "add to findings", "add to software findings", "store finding", "save this insight", or "distill conversation".
+  Universal knowledge distillation and intellectual property curator. Automatically extracts, synthesizes, and files high-value insights, technical solutions, startup ideas, product UX models, or architectural breakthroughs from the current conversation directly into the user's permanent Software Findings repository. Triggers automatically on major reusable technical/UX/business breakthroughs (per GEMINI.md Auto-Capture Signal Watcher), or explicitly on: "save this", "curate findings", "save to software findings", "distill this", "save findings", "curate this", "extract findings", "capture finding", "add to findings", "add to software findings", "store finding", "save this insight", or "distill conversation".
 ---
 
 # Universal Software Findings Curator Standard
@@ -19,7 +19,7 @@ The agent must never dump raw chat logs or superficial summaries. It must act as
 
 The permanent repository root is located at:
 ```
-<findings_root>/
+./software-findings/
 ```
 
 ### The 5 Standard Categories:
@@ -27,7 +27,7 @@ The permanent repository root is located at:
 2. **`2_product_and_ux/`**: Cognitive psychology, interface ergonomics, visual anchoring, copywriting taxonomies, design systems, and visual inspiration references (`DES-01`, `UX-01`).
 3. **`3_business_physics/`**: Startup viability models, market teardowns, unit economics, founder outreach protocols, game theory, and overarching thesis papers.
 4. **`4_reusable_modules/`**: Portable, copy-pasteable production code primitives extracted from client work (e.g., payment handlers, specialized hooks, headless engines).
-5. **`5_project_blueprints/`**: Executive tech stack specifications, MVP feature definitions, and system architecture blueprints organized into project subfolders (e.g., `<project_a>/`, `<project_b>/`).
+5. **`5_project_blueprints/`**: Executive tech stack specifications, MVP feature definitions, and system architecture blueprints organized into project subfolders (e.g., `helphive/`, `civiclens/`, `spurkle/`, `mlue/`, `svara/`).
 
 ### Dynamic Category Rule:
 If the finding represents a completely distinct, orthogonal domain that does not naturally belong to the 5 standard categories (e.g., `hardware_and_edge_nodes`, `ai_agent_evals`, or `regulatory_compliance`), **create a clean new numbered category** (`6_<category_slug>/`) or an appropriate subfolder rather than forcing it into an unnatural category.
@@ -105,7 +105,7 @@ When triggered, execute these steps sequentially without pausing for unnecessary
    * Strip away all conversational scaffolding, trivial debugging errors, and temporary instructions.
 
 2. **Inspect Existing Repository State:**
-   * Scan `<findings_root>/` to check existing files, subdirectories, and highest prefix numbers (e.g., if `LOC-01` exists, assign `LOC-02`).
+   * Scan `./software-findings/` to check existing files, subdirectories, and highest prefix numbers (e.g., if `LOC-01` exists, assign `LOC-02`).
 
 3. **Synthesize the Document:**
    * Apply the appropriate Archetype Schema (A, B, C, or D).
@@ -113,11 +113,20 @@ When triggered, execute these steps sequentially without pausing for unnecessary
    * Formulate KaTeX math equations, Mermaid diagrams, and code snippets where appropriate.
 
 4. **Write to Destination:**
-   * Write the file cleanly to its designated category in `<findings_root>/`.
+   * Write the file cleanly to its designated category in `./software-findings//`.
    * If a project folder or specialized category does not exist, create it automatically.
 
-5. **Deliver Dense Verification Report:**
+5. **Auto-Register `#pointer` in MOSS (With Domain Tags):**
+   * Check existing tags (`taiga moss tags --json`) and pick `--tag software --tag pointer --tag under_the_hood` **plus 1–3 relevant topic/project tags** matching the file (e.g. `#design` for `2_product_and_ux/`, `#audio`/`#video`/`#database` by topic, or `<project>` for `5_project_blueprints/`).
+   * Register a lightweight pointer note in `~/.moss` (never copy the full multi-page thesis into MOSS):
+     ```powershell
+     & "taiga" moss note "<1-2 line core insight> | Path: <full_drive_path>" --title "<Artifact_Slug>.md" --upsert --tag software --tag pointer --tag under_the_hood --tag <domain_or_project_tag> --json
+     & "taiga" moss fact set "<Artifact_Slug>" local_path "<full_drive_path>" --entity <entity_id> --replace --json
+     & "taiga" moss fact set "<Artifact_Slug>" summary "<1-line core insight>" --entity <entity_id> --replace --json
+     ```
+
+6. **Deliver Dense Verification Report:**
    Output strictly a 3-field report with zero conversational filler:
    * **Item:** Artifact ID and Title.
-   * **Location:** Clickable Markdown link (`<findings_root>/<category>/<filename>.md`).
+   * **Location:** Clickable Markdown link (`[filename.md](file:///G:/My%20Drive/Software%20Findings/...)`).
    * **Core Insight Codified:** 1–2 dense sentences summarizing the permanent knowledge preserved.

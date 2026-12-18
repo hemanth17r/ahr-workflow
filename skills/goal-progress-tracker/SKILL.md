@@ -1,42 +1,62 @@
 ---
 name: goal-progress-tracker
 description: >-
-  Universal goal-first visual progress tracker for multi-part builds, workflows, briefs, and projects. Anchors on the explicit Goal (asking straight if unclear), opens with a % Ready loading bar, enforces one single combined table (never split/duplicate tables) in plain English, and names the single Next Step. Skips casual Q&A and trivial 1-step/CSS tweaks.
+  Universal visual-first communication and goal progress tracker. Defaults to ASCII wireframes, box flows, and side-by-side visual diffs over prose walls for UI, architecture, bugs, and comparisons (Mode A), and anchors multi-part builds, status summaries, and workflows on an explicit Goal, % Ready loading bar, one single combined plain-English table, and a single Next Step (Mode B). Trigger whenever asked to "summarize", "status", "progress", "recap", "where are we", "catch me up", "explain", "compare", "justify", "architecture", "visual", or when starting/reviewing any multi-part goal.
 ---
 
-# Goal Progress Tracker (Visual Single-Table Protocol)
+# Visual-First Communication & Goal Progress Tracker
 
 ## Core Mandate
-To the maximum extent appropriate, every multi-part build, scoping brief, and progress update must be **goal-aligned, plain-English, and anchored in one single table with a `% Ready` loading bar**—replacing walls of text and multi-table clutter with instant visual clarity.
+**Show, don't essay.** Our brains parse spatial layouts in milliseconds and prose in seconds. Replace walls of text and standalone prose bullet lists with **ASCII wireframes, box-drawing flows, visual diffs, and single-table dashboards**—using text strictly as crisp 1-line captions *below* a visual or table.
+
+- **Zero Standalone Bullet Lists (Hard Ban):** Never reply to a summary, status recap, roadmap, architecture overview, bug diagnosis, or comparison with standalone Markdown bullets (`- ` / `* `) or numbered prose paragraphs (unless the user explicitly invokes `atomic-step-bullets` / asks for bullets). Every non-trivial reply outside single-fact lookups MUST lead with `Mode A` and/or `Mode B`.
 
 ---
 
-## 1. Contextual Trigger Gate (When to Fire vs. Stay Silent)
+## 1. Two Visual Modes (Pick What Fits — Never Bloated)
 
-### Fires Automatically When:
-- Starting, scoping, briefing a part, or updating progress on any **multi-part goal** ($\ge 2$ components, phases, or dependencies across code, infra, setup, or product).
-- Transitioning between parts of an active build (showing the new `%` jump).
-- The user asks what is needed, what a part entails, where things stand, or what comes next.
+### Mode A: Visual-First Layouts & Flows (UI, Bugs, Architecture, Comparisons)
+**Fires Whenever:** Explaining or debating a UI layout, screen change, user flow, bug, system architecture, or option trade-off.
+- **ASCII Screen First:** Draw the actual phone/card/component layout using `┌ ─ ┐ │ └ ┘ [ ]` so width, wrapping, and hierarchy are immediately obvious.
+- **Side-by-Side / Before-vs-After:** Use `❌ TRAP` vs `✅ RIGHT WAY` or `NOW` vs `PROPOSED` visual blocks with short `◀──` callouts.
+- **Box Flows for Logic/Systems:** Use `──▶`, `├──`, `└──` trees for state transitions, data travel, or architecture.
+- **Minimal Prose:** Maximum 1-line caption or 2–3 tight bullets *below* the visual—never a paragraph *above* it.
+
+### Mode B: Goal Progress & Scoping (Multi-Part Builds, Summaries & Status)
+**Fires Whenever:** Starting, scoping, briefing, summarizing a progress register, or updating status on any **multi-part goal** ($\ge 2$ components, phases, or dependencies), or when the user asks *"summarize"*, *"where are we"*, *"status"*, or *"what's next"*.
 
 ### Strictly Stays Silent When:
-- Casual Q&A, conceptual explanations, or single-fact lookups.
-- Trivial single-step edits (e.g., CSS color/spacing tweaks, copy edits, typo fixes, 1-line bug patches).
+- Trivial 1-fact lookups (e.g., *"what port?"*) or 1-line typo/color fixes where a diagram adds zero value.
 
 ---
 
-## 2. The 5 Non-Negotiable Rules
+## 2. Mode B: The 5 Non-Negotiable Goal Rules
 
 1. **Goal Clarification Gate:** Never guess an ambiguous objective. If the end goal is unclear from the conversation, **ask straight in 1 sentence** before breaking down parts or writing code.
-2. **Loading Bar First:** Every response starts with `### Goal: <1-line Goal>` and `**Progress:** [█████░░░░░] XX% Ready` (10-block bar: `█` filled, `░` empty; honest binary math `round(ready / total * 100)%`).
+2. **Loading Bar First:** Every progress/scoping response starts with `### Goal: <1-line Goal>` and `**Progress:** [█████░░░░░] XX% Ready` (10-block bar: `█` filled, `░` empty; honest binary math `round(ready / total * 100)%`).
 3. **One Single Combined Table (No Split Tables):** Put everything into **one** clean table. Strictly forbid splitting "what we build" and "how we verify/pass gate" into two separate tables—merge verification right into the last column. Use scannable status markers (`✅ READY`, `🟡 NEXT`, `⬜ MISSING (MVP)`, `⏭️ LATER`) so priority and state pop at a glance.
-4. **Plain-English Clarity:** Describe each piece/part in everyday plain language—zero unexplained jargon or filler prose outside the table.
+4. **User-Lens Plain-English Clarity (Zero Internal Jargon):** Describe every piece, diagram, and verification check strictly from the user/operator lens (*what the user sees, can store, or what stays safe*). Strictly ban SQL, RPC/function names, file paths, internal column/hook identifiers, and test-runner commands inside default Mode A/Mode B outputs unless the user explicitly asks for technical depth.
 5. **Optional `⚠️ Risk:` + Single Next Step:** If a real blocker or architectural risk exists, add one crisp `⚠️ **Risk:** ...` line above `➡️ **Next Step:**`. Always end with one crisp line naming the immediate next step (and the `%` it unlocks).
 
 ---
 
-## 3. Standard Visual Templates (Pick One — Never Both)
+## 3. Standard Visual Templates
 
-### Template A: Overall Goal Status (Ready vs. Missing)
+### Template A1: Visual UI / Flow / Comparison (Mode A)
+```text
+OPTION 1 / NOW
+┌────────────────────────────────────────┐
+│ [Header / Pill ▾]                      │
+│ Content or inline field...             │
+│ [Action A]                 [ Primary ] │ ◀── Crisp 1-line callout
+└────────────────────────────────────────┘
+
+❌ TRAP vs ✅ RIGHT WAY
+[Before / Broken state]  ──▶  What fails on screen
+[Clean / Fixed state]    ──▶  Why it works
+```
+
+### Template B1: Overall Goal Status (Mode B — Ready vs. Missing)
 ```markdown
 ### Goal: <Clear 1-line Goal>
 **Progress:** `[█████░░░░░] 50% Ready` — **3 of 6 parts built**
@@ -52,15 +72,15 @@ To the maximum extent appropriate, every multi-part build, scoping brief, and pr
 ➡️ **Next Step:** Build **Part 2 (<Part Name>)** — unlocks **67%**.
 ```
 
-### Template B: Single-Part Brief (What + Pass Gate Combined)
+### Template B2: Single-Part Brief (Mode B — What + Pass Gate Combined)
 ```markdown
 ### Goal: <Clear 1-line Goal>
 **Progress:** `[███████░░░] 67% Ready` — **Part N** unlocks **83%**
 
 | # | Piece | What We Are Building | How We Verify It’s Ready |
 | :---: | :--- | :--- | :--- |
-| **1** | **<Piece>** | <Plain-English capability> | <Exact check/proof that passes> |
-| **2** | **<Piece>** | <Plain-English capability> | <Exact check/proof that passes> |
+| **1** | **<Piece>** | <Plain-English capability> | <Plain-English proof that it works> |
+| **2** | **<Piece>** | <Plain-English capability> | <Plain-English proof that it works> |
 
 ➡️ **Next Step:** Say **"go"** to build **Part N**.
 ```

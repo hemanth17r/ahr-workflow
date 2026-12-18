@@ -6,16 +6,16 @@ description: >-
 
 # Send Outreach Email (Direct SMTP Integration)
 
-Direct automated email dispatching skill using your authenticated Gmail SMTP configuration.
+Direct automated email dispatching skill using Hemanth's authenticated Gmail SMTP configuration.
 
 ---
 
 ## 🔑 SMTP Configuration & Credentials
 
 The SMTP credentials are permanently stored in the project root `.env`:
-- **File**: `<project_root>/.env`
-- **Sender Address**: `GMAIL_USER` (in `.env`)
-- **Sender Name**: `SENDER_NAME` (in `.env`)
+- **File**: `./.env`
+- **Sender Address**: `hemanth17r@gmail.com`
+- **Sender Name**: `Hemanth Reddy`
 - **Host**: `smtp.gmail.com`
 - **Port**: `465` (SSL)
 - **App Password Variable**: `GMAIL_APP_PASSWORD`
@@ -27,7 +27,7 @@ The SMTP credentials are permanently stored in the project root `.env`:
 When triggered to send an email:
 
 1. **Verify Recipient, Subject, and Body**:
-   - Ensure the message content stays grounded (under 80 words, zero fluff, verified live products).
+   - Ensure the message content matches Hemanth's grounded style (under 80 words, zero fluff, verified live products).
    - Ensure `To`, `Cc` (if applicable), and `Subject` are clearly defined.
 
 2. **Execute Dispatch Command**:
@@ -41,7 +41,7 @@ from email.mime.text import MIMEText
 from email.header import Header
 
 # Load credentials from .env
-env_path = os.path.join(os.getcwd(), '.env')
+env_path = r'./.env'
 with open(env_path, 'r') as f:
     for line in f:
         if line.strip() and '=' in line and not line.startswith('#'):
@@ -60,8 +60,7 @@ body = '''BODY_HERE'''
 
 msg = MIMEText(body, 'plain', 'utf-8')
 msg['Subject'] = Header(subject, 'utf-8')
-sender_name = os.environ.get('SENDER_NAME', 'Builder')
-msg['From'] = f'{sender_name} <{sender}>'
+msg['From'] = f'Hemanth Reddy <{sender}>'
 msg['To'] = recipient
 if cc:
     msg['Cc'] = cc

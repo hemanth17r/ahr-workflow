@@ -1,7 +1,7 @@
 ---
 name: project-progress-register
 description: >-
-  Universal multi-session context handoff and progress synchronization engine. Synthesizes conversation trajectory and disk state into an authoritative continuity register (PRG-XX_YYMMDD_project_slug.md in progress/ and root PROGRESS.md) capturing what was planned, what is done, current completion %, what to do next, and project phasing rules. Enables any new agent in a fresh conversation to read the file and resume work seamlessly without context loss. Trigger ONLY on explicit intent: "write progress md", "update progress md", "sync progress md", "generate progress md", "update progress.md", "write progress.md", "sync progress register", "save progress md", or /project-progress-register. Strictly forbid triggering on conversational orienting questions ("where are we at", "status update", "catch me up", "recap", "what's next") which must be answered directly in chat without file writes.
+  Universal multi-session context handoff and progress synchronization engine. Synthesizes conversation trajectory and disk state into an authoritative continuity register (PRG-XX_YYMMDD_project_slug.md in progress/ and root PROGRESS.md) capturing what was planned, what is done, current completion %, what to do next, and project phasing rules. Enables any new agent in a fresh conversation to read the file and resume work seamlessly without context loss. Trigger ONLY on explicit intent: "write progress md", "update progress md", "sync progress md", "generate progress md", "update progress.md", "write progress.md", "sync progress register", "save progress md", "handoff", or `/project-progress-register`. Strictly forbid triggering on conversational orienting questions ("where are we at", "status update", "catch me up", "recap", "what's next") which must be answered directly in chat without file writes.
 ---
 
 # Project Progress Register (The Multi-Session Context Relay)
@@ -36,7 +36,7 @@ Every progress sync generates a dated, project-anchored snapshot and updates the
   * `<XX>`: 2-digit sequential index (`01`, `02`, `03`...) tracking major project checkpoints.
   * `<YYMMDD>`: 6-digit timestamp (e.g. `261129` for Nov 29, 2026).
   * `<short_slug>`: Crisp 2–3 word snake_case label of the milestone (do NOT repeat the project name since the file already lives inside `<project>/progress/`).
-* **Example:** `<project>/progress/PRG-02_261129_core_sync.md`
+* **Example:** `helphive/progress/PRG-02_261129_global_gps.md`
 
 ### B. The Root Pointer (`PROGRESS.md`):
 * Simultaneously update `<project_root>/PROGRESS.md` to mirror the latest milestone snapshot. This guarantees anyone landing on the repository root sees the active state, completion status, and next immediate step in 1 click.
@@ -50,8 +50,9 @@ Every progress sync generates a dated, project-anchored snapshot and updates the
   * **DO NOT** trigger this skill.
   * **DO NOT** write, overwrite, or touch `PROGRESS.md` or create any files.
   * Answer directly in chat with 2–3 dense, high-signal bullet points giving immediate orientation.
-* **Explicit Progress Document Sync (Trigger Skill & Write Files):**
-  * Trigger ONLY when the user explicitly commands documenting, recording, or syncing the progress file (e.g. *"write progress md"*, *"update progress.md"*, *"sync progress register"*, *"save progress md"*).
+* **Explicit Progress Document Sync & `R21+` Threshold Confirmation (Trigger Skill & Write Files):**
+  * Trigger ONLY when the user explicitly commands syncing/documenting progress (e.g. *"write progress md"*, *"update progress.md"*, *"sync progress register"*, *"save progress md"*, *"handoff"*, `/project-progress-register`), OR replies *"sync"* to an `R21+` **`🧠 Sync Progress?`** callout (`N > 20`).
+  * **Never** ask for or auto-run handoff syncs at `R1–R20` unless the user explicitly triggers it; start surfacing the 1-line **`🧠 Sync Progress?`** question only once `N > 20` (`R21+`).
 
 ---
 
@@ -60,7 +61,9 @@ Every progress sync generates a dated, project-anchored snapshot and updates the
 Every generated `PRG-XX_...md` (and `PROGRESS.md`) MUST contain these 5 sections designed specifically for the next agent:
 
 ### Section 1: Executive Master Dashboard & Progress Tracker
-* Architectural sequence: e.g. `Storage (100%) ──▶ API (100%) ──▶ UI (0%: NEXT) ──▶ Tests (0%)`.
+* **Infra & Deploy Target (Mandatory):** 1-line pin of `Host` (e.g. Cloudflare Pages, Vercel), `Live URL`, `Repo` (`git remote -v`), `Backend/DB`, and `CLIs` (`wrangler`, `supabase`, `gh`) so future sessions never guess deploy targets.
+* **Universal 4-File Project Memory:** Pair `MOSS` (cross-project index) with `PROGRESS.md` (status/infra), `IMPORTANT_POINTS.md` (quotas/limits), and—for multi-module apps—`SYSTEM_MAP.md` using the **4-Tier Lego-Block Standard**: `[LIVE]` (in prod), `[FUTURE]` (built, flag-gated), `[REPURPOSED]` (adapted from earlier era/project), `[ARCHIVE]` (reference only) so agents reuse existing blocks instead of rebuilding.
+* Architectural sequence: e.g. `MOSS (100%) ──▶ SNOW (100%) ──▶ FORGE (0%: NEXT) ──▶ MCP (0%) ──▶ MLUE (0%)`.
 * Progress breakdown table:
   * `Pillar / Phase`
   * `Architectural Role`
@@ -104,6 +107,7 @@ This guarantees the user can click the copy icon with 1 click and paste it direc
 When opening your next conversation, paste this directly into the first turn:
 
 ```text
+[Context Meter: R0/16]
 We are continuing work on <project_name>.
 Review the authoritative progress register before taking any action:
 file:///<absolute_path_to_PROGRESS.md>
@@ -112,3 +116,13 @@ Current Status: <1-line summary of completed & verified milestones>.
 Briefly summarize what you understood from the progress register and wait for my next instruction.
 ```
 ````
+
+---
+
+## 5. Mandatory MOSS Delta Sync (Pointer-Only, `<=4 KB`)
+
+Immediately after writing `PRG-XX` and updating `PROGRESS.md`, synchronize **only new or changed** context into `~/.moss` so future sessions resolve project/subsystem lookups in 1 hop (`<300ms`):
+
+1. **Check Existing Index:** Run `taiga --json moss find <project_or_subsystem>` first to avoid duplicate notes.
+2. **Upsert Pointer Notes Only:** For any new/changed subsystem, architecture pivot, or deliverable missing from MOSS, upsert a compact **`<=4 KB`** pointer note (`taiga --json moss note --title "<Project>_<Subsystem>.md" --upsert --tag <existing_tags> "<compact pointer text>"`) — **never** dump full `PROGRESS.md` prose into MOSS.
+3. **Sync Structured Facts:** Attach/replace routing triples via `taiga --json moss fact set <subject> <predicate> <object> --replace --entity <id>` (`summary`, `local_path`, `status`, `paused_scope`).

@@ -1,7 +1,7 @@
 ---
 name: pin-important-point
 description: >-
-  Ruthlessly distills durable numbers, cost ceilings, API quotas, hard limits, and settled project facts from the immediate answer into 1-line bullets inside the workspace's IMPORTANT_POINTS.md. Trigger on: "pin this", "pin point", "add to important points", "save this point", "save this number", "log important", "log this fact", or "update important points".
+  Ruthlessly distills durable numbers, cost ceilings, API quotas, hard limits, and settled project facts from the immediate answer into 1-line bullets inside the workspace's IMPORTANT_POINTS.md. Triggers automatically whenever a turn establishes a hard project limit/quota/cost ceiling (per GEMINI.md Auto-Capture Signal Watcher), or explicitly on: "pin this", "pin point", "add to important points", "save this point", "save this number", "log important", "log this fact", or "update important points".
 ---
 
 # Pin Important Point (`IMPORTANT_POINTS.md` SSOT)
